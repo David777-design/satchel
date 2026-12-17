@@ -1,0 +1,12 @@
+{
+  "name": "satchel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Satchel — the student super-app: file converters, print & shops, bulk stationery, study tools.",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "preview": "npx serve ."
+  },
+  "engines": { "node": ">=18" }
+}

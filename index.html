@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satchel — the student super-app</title>
+<meta name="description" content="File converters, print cost estimator, nearby print and stationery shops, bulk stationery orders and study tools for students.">
+<meta name="theme-color" content="#ffd93b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Satchel home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="12" width="30" height="23" rx="6" fill="#121212"/><path d="M14 12V9a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3" fill="none" stroke="#121212" stroke-width="3"/><rect x="5" y="18" width="30" height="4" fill="#2a4dff"/><rect x="17" y="16" width="6" height="8" rx="2" fill="#ffd93b" stroke="#121212" stroke-width="2"/></svg>Satchel</a>
+  <nav aria-label="Sections"><a href="#tools">File tools</a><a href="#print">Print &amp; shops</a><a href="#shop">Stationery</a><a href="#study">Study</a></nav>
+  <button class="kbtn" id="openPal" aria-label="Search tools"><svg class="i" viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Search tools <kbd>Ctrl K</kbd></button>
+</div></header>
+
+<section class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>The student super-app for files, prints and supplies</h1>
+    <p class="lead">Convert assignments, sharpen photos of the board, find the nearest xerox shop, order stationery in bulk with your hostel and keep your attendance above 75%. All in one place.</p>
+    <div class="quick" id="quick"></div>
+    <div class="stats"><div><b>12</b><span>file &amp; study tools</span></div><div><b>0</b><span>uploads to any server</span></div><div><b>₹0</b><span>to use</span></div></div>
+  </div>
+  <div style="position:relative">
+    <div class="paper">
+      <svg class="clip" viewBox="0 0 120 60" aria-hidden="true"><rect x="10" y="22" width="100" height="34" rx="6" fill="#121212"/><path d="M34 22c0-14 8-20 26-20s26 6 26 20" fill="none" stroke="#9aa0ad" stroke-width="5"/><rect x="10" y="22" width="100" height="10" rx="5" fill="#2c2c2c"/></svg>
+      <label class="udz" id="udz">
+        <input type="file" id="ufile" multiple hidden>
+        <svg class="i" viewBox="0 0 24 24" width="44" height="44" style="color:#2a4dff"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        <h3>Drop any file here</h3>
+        <span>Satchel reads it and suggests the right tool</span>
+        <div class="fmt"><span>PDF</span><span>JPG</span><span>PNG</span><span>DOCX</span><span>XLSX</span><span>CSV</span></div>
+      </label>
+      <div class="sugg" id="sugg" aria-live="polite"></div>
+      <div class="priv"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Files are processed in your browser and never leave your device.</div>
+    </div>
+    <svg class="pencil" viewBox="0 0 260 40" aria-hidden="true"><path d="M30 6h190v28H30z" fill="#2a4dff"/><path d="M30 6h190v9H30z" fill="#5d78ff"/><path d="M220 6h22v28h-22z" fill="#c9ccd6"/><path d="M242 6h10a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6h-10z" fill="#ff8fa3"/><path d="M30 6L4 20l26 14z" fill="#f4d6a8"/><path d="M12 15.7L4 20l8 4.3z" fill="#121212"/></svg>
+  </div>
+</div></section>
+
+<section class="band" id="tools"><div class="wrap">
+  <div class="sechead"><div><h2>File tools</h2><p>Everything you convert before a submission deadline. Pick a tool or drop a file anywhere on the page.</p></div>
+  <div class="chips" id="cats" role="group" aria-label="Filter tools"></div></div>
+  <div class="recent" id="recent" hidden></div>
+  <div class="tgrid" id="tgrid"></div>
+</div></section>
+
+<section class="band" id="print"><div class="wrap">
+  <div class="sechead"><div><h2>Print &amp; shops</h2><p>Know what a print job should cost before you reach the counter, then find the closest shop that can do it.</p></div></div>
+  <div class="pgrid">
+    <div class="panel">
+      <h3>Print cost estimator</h3>
+      <p class="note" style="margin:0">Drop a PDF to count its pages automatically. Rates are typical campus-shop prices; set your shop's rates below.</p>
+      <div class="est">
+        <div class="grid2" style="align-content:start">
+          <label class="field">Pages<input id="pPages" type="number" min="1" value="48" inputmode="numeric"></label>
+          <label class="field">Copies<input id="pCopies" type="number" min="1" value="2" inputmode="numeric"></label>
+          <label class="field">Colour<select id="pColor"><option value="bw">Black &amp; white</option><option value="color">Colour</option></select></label>
+          <label class="field">Sides<select id="pSides"><option value="2">Double-sided</option><option value="1">Single-sided</option></select></label>
+          <label class="field">Binding<select id="pBind"><option value="none">None</option><option value="staple">Staple</option><option value="spiral" selected>Spiral</option><option value="soft">Soft cover</option><option value="hard">Hard bound</option></select></label>
+          <label class="field">Paper<select id="pPaper"><option value="70">A4 70 gsm</option><option value="100">A4 100 gsm (+₹0.5/sheet)</option></select></label>
+          <label class="dz mini" id="pDrop"><input type="file" accept="application/pdf,.pdf" hidden><span>Count pages from a PDF</span></label>
+        </div>
+        <div class="total" aria-live="polite"><div><span style="font-weight:600">Estimated total</span><br><b id="pTotal">₹0</b></div><ul id="pBreak"></ul></div>
+      </div>
+      <details class="rates"><summary>Edit shop rates</summary>
+        <div class="grid2" style="margin-top:12px">
+          <label class="field">B&amp;W per side (₹)<input id="rBW" type="number" step="0.5" value="1.5"></label>
+          <label class="field">Colour per side (₹)<input id="rCol" type="number" step="0.5" value="8"></label>
+          <label class="field">Spiral (₹)<input id="rSpiral" type="number" value="35"></label>
+          <label class="field">Soft cover (₹)<input id="rSoft" type="number" value="60"></label>
+          <label class="field">Hard bound (₹)<input id="rHard" type="number" value="180"></label>
+          <label class="field">Staple (₹)<input id="rStaple" type="number" value="2"></label>
+        </div>
+      </details>
+    </div>
+    <div class="panel">
+      <h3>Find shops near you</h3>
+      <p class="note" style="margin:0">Type your college, area or city, or use your location. Results come from OpenStreetMap.</p>
+      <div class="row" style="margin-top:14px">
+        <label class="field" style="flex:1 1 220px">Your area<input id="sArea" placeholder="e.g. near LPU, Phagwara" autocomplete="off"></label>
+        <label class="field" style="flex:1 1 160px">Looking for<select id="sType"><option>Print &amp; xerox</option><option>Stationery shop</option><option>Bulk stationery wholesaler</option><option>Binding &amp; lamination</option><option>Thesis &amp; project printing</option></select></label>
+        <label class="field" style="flex:0 1 120px">Within<select id="sRad"><option value="1000">1 km</option><option value="2000" selected>2 km</option><option value="5000">5 km</option></select></label>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn ghost" id="sLoc"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>Use my location</button><button class="btn blue" id="sGo"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Search area</button><span class="note" id="sMsg"></span></div>
+      <div class="mlinks" id="sMaps"></div>
+      <div class="shopres" id="sRes" aria-live="polite"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="shop"><div class="wrap">
+  <div class="sechead"><div><h2>Bulk stationery order</h2><p>Pool an order with your class or hostel floor. The more you buy, the bigger the discount on each item, and Satchel splits the bill per person.</p></div>
+  <div class="tiers" aria-label="Bulk discount tiers"><span>10+ units: 8% off</span><span>50+: 15% off</span><span>100+: 22% off</span></div></div>
+  <div class="chips" id="scats" role="group" aria-label="Filter stationery" style="margin-bottom:16px"></div>
+  <div class="sgrid">
+    <div><div class="cat" id="catalog"></div><p class="note">Prices are set in the catalogue on the server. Orders are confirmed by the partner shop.</p></div>
+    <aside class="cart" aria-label="Order">
+      <h3>Group order <span class="note" id="cCount">0 items</span></h3>
+      <div class="cl" id="cLines"></div>
+      <div class="grid2">
+        <label class="field">Split between<input id="cPeople" type="number" min="1" value="1"></label>
+        <label class="field">Delivery<select id="cDel"><option value="0">Pickup from shop</option><option value="40">Deliver to hostel (₹40)</option></select></label>
+      </div>
+      <div class="sum" id="cSum"></div>
+      <details id="cDetails"><summary style="cursor:pointer;font-weight:600;font-size:14px">Your details</summary>
+        <div class="grid2" style="margin-top:10px">
+          <label class="field">Name / group<input id="cName" placeholder="CSE-B, Block 4"></label>
+          <label class="field">Your phone<input id="cPhone" inputmode="tel" autocomplete="tel" placeholder="98xxxxxxxx"></label>
+          <label class="field">Shop WhatsApp (optional)<input id="cShop" inputmode="tel" placeholder="98xxxxxxxx"></label>
+        </div>
+      </details>
+      <button class="btn blue" id="cPlace">Place order</button>
+      <p class="note" id="cStatus" aria-live="polite" style="margin:0"></p>
+      <div class="row"><button class="btn ghost" id="cSlip">Order slip PDF</button><button class="btn ghost" id="cCopy">Copy message</button></div>
+      <a class="btn ghost" id="cWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <button class="btn ghost" id="cClear" style="border-color:var(--line)">Clear order</button>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band" id="study"><div class="wrap">
+  <div class="sechead"><div><h2>Study corner</h2><p>The calculators every semester needs, a focus timer, and an AI buddy that turns your notes into flashcards and quizzes.</p></div></div>
+  <div class="stgrid">
+    <div class="scard ai" id="studyai">
+      <div class="row" style="justify-content:space-between"><h3>AI study buddy</h3><span class="note" id="aiStat"></span></div>
+      <p class="note" style="margin:0">Paste notes or load a PDF or DOCX of your syllabus, slides or notes. Pick what you want back.</p>
+      <label class="field">Your notes<textarea id="aiText" placeholder="Paste a chapter, lecture notes or a topic name like 'Deadlocks in operating systems'"></textarea></label>
+      <div class="row aimode"><div class="seg" role="radiogroup" aria-label="Output">
+        <label><input type="radio" name="aim" value="summary" checked><span>Summary</span></label>
+        <label><input type="radio" name="aim" value="cards"><span>Flashcards</span></label>
+        <label><input type="radio" name="aim" value="quiz"><span>Quiz</span></label>
+        <label><input type="radio" name="aim" value="explain"><span>Explain simply</span></label>
+        <label><input type="radio" name="aim" value="exam"><span>Likely exam questions</span></label>
+      </div></div>
+      <div class="row"><button class="btn" id="aiGo" style="background:var(--blueink);color:var(--blue);border-color:var(--blueink)">Generate</button><label class="btn ghost" style="border-color:currentColor;color:inherit">Load PDF or DOCX<input type="file" id="aiFile" accept=".pdf,.docx" hidden></label></div>
+      <div id="aiOut"></div>
+    </div>
+    <div class="scard">
+      <h3>SGPA calculator</h3>
+      <div class="subj" id="subj"></div>
+      <div class="row"><button class="btn ghost" id="addSubj">Add subject</button></div>
+      <div class="row" style="justify-content:space-between;align-items:center"><div><span class="note">SGPA</span><div class="big" id="sgpa">0.00</div></div><div style="text-align:right"><span class="note">Percentage (CGPA × 9.5)</span><div style="font:700 24px 'Space Grotesk'" id="pct">0%</div></div></div>
+      <label class="field">Previous CGPA and credits (optional)<span class="row" style="gap:8px"><input id="prevC" type="number" step="0.01" placeholder="CGPA" style="flex:1"><input id="prevCr" type="number" placeholder="Credits" style="flex:1"></span></label>
+      <div class="note" id="cgpaOut"></div>
+    </div>
+    <div class="scard">
+      <h3>Attendance planner</h3>
+      <div class="grid2">
+        <label class="field">Classes attended<input id="aA" type="number" min="0" value="42"></label>
+        <label class="field">Classes held<input id="aT" type="number" min="1" value="60"></label>
+        <label class="field">Required %<input id="aR" type="number" min="1" max="100" value="75"></label>
+      </div>
+      <div class="att"><div class="big" id="aPct">0%</div><div class="meter"><i id="aBar"></i><b id="aMark"></b></div></div>
+      <p id="aMsg" style="margin:0;font-weight:600"></p>
+    </div>
+    <div class="scard">
+      <h3>Focus timer</h3>
+      <div class="seg" role="radiogroup" aria-label="Timer mode">
+        <label><input type="radio" name="pm" value="25" checked><span>Focus 25</span></label>
+        <label><input type="radio" name="pm" value="50"><span>Deep 50</span></label>
+        <label><input type="radio" name="pm" value="5"><span>Break 5</span></label>
+        <label><input type="radio" name="pm" value="15"><span>Long break 15</span></label>
+      </div>
+      <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--soft)" stroke-width="10"/><circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke="var(--blue)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div><strong id="tTime">25:00</strong><span class="note" id="tDone">0 sessions today</span></div></div>
+      <div class="row" style="justify-content:center"><button class="btn" id="tStart">Start</button><button class="btn ghost" id="tReset">Reset</button></div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <a class="logo" href="#top">Satchel</a>
+  <p>A student summer project. File tools run entirely in your browser using open-source libraries (pdf.js, jsPDF, pdf-lib, Mammoth, SheetJS). Shop data © OpenStreetMap contributors.</p>
+</div></footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="shead"><span class="ico" id="sIco"></span><div><h2 id="sTitle">Tool</h2></div><button class="ib" id="sClose" aria-label="Close tool"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sbody" id="sBody"></div>
+</div>
+<div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Search tools"><div class="palbox"><input id="palIn" placeholder="Search tools and sections…" autocomplete="off" aria-label="Search"><ul id="palList" role="listbox"></ul></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
